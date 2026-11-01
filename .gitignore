@@ -1,5 +1,3 @@
-.env
-.env.*
-!.env.examplenode_modules/
+node_modules/
 .env*
 !.env.example
