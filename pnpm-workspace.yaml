@@ -1,6 +1,12 @@
 packages:
   - "apps/*"
   - "packages/*"
+allowBuilds:
+  '@clerk/shared': set this to true or false
+  browser-tabs-lock: set this to true or false
+  bufferutil: set this to true or false
+  core-js: set this to true or false
+  utf-8-validate: set this to true or false
 minimumReleaseAgeExclude:
   - '@expo/cli@58.1.18'
   - '@expo/config@58.0.10'

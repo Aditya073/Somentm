@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "typecheck": "pnpm -r --if-present typecheck"
+    "typecheck": "pnpm -r --if-present typecheck",
+    "consumer": "pnpm --filter @somentm/consumer-app start",
+    "db:test": "node supabase/tests/run.mjs",
+    "driver": "echo no driver app"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +19,8 @@
       "onFail": "download"
     }
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.14"
+  }
 }
