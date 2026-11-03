@@ -1,0 +1,29 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm --filter @somentm/consumer-app lint
+      - name: Export consumer app
+        working-directory: apps/consumer-app
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ci-dummy
+          EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_ci
+          EXPO_PUBLIC_DISPATCH_PHONE: "100"
+        run: pnpm exec expo export --platform android

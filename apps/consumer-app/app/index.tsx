@@ -6,7 +6,8 @@ import { useSupabase } from '../lib/supabase';
 export default function Index() {
   const { isSignedIn, isLoaded } = useAuth();
   const supabase = useSupabase();
-  useEffect(() => { if (isSignedIn) supabase.rpc('ensure_consumer'); }, [isSignedIn]);
-  if (!isLoaded) return null;
+  useEffect(() => {
+    if (isSignedIn) supabase.rpc('ensure_consumer');
+  }, [isSignedIn, supabase]); if (!isLoaded) return null;
   return <Redirect href={isSignedIn ? '/home' : '/sign-in'} />;
 }
