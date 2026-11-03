@@ -18,6 +18,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+      - run: pnpm --filter @somentm/consumer-app lint
       - name: Export consumer app
         working-directory: apps/consumer-app
         env:

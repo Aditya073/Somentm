@@ -26,7 +26,7 @@ export default function Track() {
         () => qc.invalidateQueries({ queryKey: ['sos', id] }))
       .subscribe();
     return () => { supabase.removeChannel(ch); };
-  }, [id]);
+  }, [id, supabase, qc]);
 
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
