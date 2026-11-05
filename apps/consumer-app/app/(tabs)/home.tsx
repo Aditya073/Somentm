@@ -1,5 +1,5 @@
 import { View, Linking, Button } from 'react-native';
-import { SosButton } from '../components/sos/SosButton';
+import { SosButton } from '../../components/sos/SosButton';
 
 export default function Home() {
   return (
