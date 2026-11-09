@@ -42,8 +42,9 @@ export default function SignIn() {
       } else {
         setError('That code did not work. Try again.');
       }
-    } catch {
-      setError('That code did not work. Try again.');
+    } catch (e) {
+      const code = (e as { errors?: { code?: string; message?: string }[] })?.errors?.[0];
+      setError(code ? `${code.code}: ${code.message}` : String(e));
     } finally {
       setBusy(false);
     }
