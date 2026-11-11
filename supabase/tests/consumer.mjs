@@ -49,15 +49,6 @@ test('A cannot read B by id', async () => {
   });
 });
 
-// test('A cannot insert, update or delete vehicles (writes go through RPCs)', async () => {
-//   await asUser(db, 'user_A', async (d) => {
-//     await assert.rejects(d.query(`insert into public.consumer_vehicles (consumer_id, plate) values ($1, 'KA02XY9999')`, [A]));
-//     const u = await d.query(`update public.consumer_vehicles set make = 'x' returning id`);
-//     assert.equal(u.rows.length, 0);
-//     const del = await d.query(`delete from public.consumer_vehicles returning id`);
-//     assert.equal(del.rows.length, 0);
-//   });
-// });
 
 test('A cannot insert, update or delete vehicles (writes go through RPCs)', async () => {
   await asUser(db, 'user_A', async (d) => {
