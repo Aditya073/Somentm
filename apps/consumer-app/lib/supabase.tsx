@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext, useLayoutEffect } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import { useAuth } from '@clerk/clerk-expo';
+import { useAuth } from '@clerk/expo';
 import { env } from './env';
 
 type TokenGetter = () => Promise<string | null>;
