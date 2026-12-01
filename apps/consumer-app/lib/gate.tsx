@@ -24,12 +24,12 @@ export function useConsumer() {
     retry: false,
     queryFn: async (): Promise<Consumer> => {
       const ensured = await supabase.rpc('ensure_consumer');
-      if (ensured.error) throw ensured.error;
+      if (ensured.error) { console.warn('ensure_consumer failed', JSON.stringify(ensured.error)); throw ensured.error; }
       const { data, error } = await supabase
         .from('consumers')
         .select('id, full_name, phone, email, profile_completed_at')
         .single();
-      if (error) throw error;
+      if (error) { console.warn('consumers select failed', JSON.stringify(error)); throw error; }
       return data as Consumer;
     },
   });
