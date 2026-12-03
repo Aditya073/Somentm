@@ -58,6 +58,7 @@ import {
   Inter_600SemiBold,
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
+import { SupabaseProvider } from '../lib/supabase';
 
 SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
@@ -81,9 +82,11 @@ export default function RootLayout() {
       publishableKey={process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!}
       tokenCache={tokenCache}
     >
-      <QueryClientProvider client={queryClient}>
-        <Slot />
-      </QueryClientProvider>
+      <SupabaseProvider>
+        <QueryClientProvider client={queryClient}>
+          <Slot />
+        </QueryClientProvider>
+      </SupabaseProvider>
     </ClerkProvider>
   );
 }
