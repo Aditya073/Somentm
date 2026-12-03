@@ -15,21 +15,21 @@ export type Consumer = {
 export type GateState = 'loading' | 'signed_out' | 'role_conflict' | 'needs_profile' | 'ready' | 'error';
 
 export function useConsumer() {
-  const { userId } = useAuth({ treatPendingAsSignedOut: false });
+  const { userId, isSignedIn, isLoaded: authLoaded } = useAuth({ treatPendingAsSignedOut: false });
   const { session } = useSession();
   const supabase = useSupabase();
+
   return useQuery({
     queryKey: ['consumer', userId],
-    enabled: session?.status === 'active' && !!userId,
-    retry: false,
+    enabled: authLoaded && !!isSignedIn && session?.status === 'active' && !!userId, retry: false,
     queryFn: async (): Promise<Consumer> => {
       const ensured = await supabase.rpc('ensure_consumer');
-      if (ensured.error) throw ensured.error;
+if (ensured.error) throw ensured.error;
       const { data, error } = await supabase
         .from('consumers')
         .select('id, full_name, phone, email, profile_completed_at')
         .single();
-      if (error) throw error;
+if (error) throw error;
       return data as Consumer;
     },
   });
@@ -44,6 +44,7 @@ export function useGate(): { state: GateState; consumer?: Consumer; retry: () =>
   // Only an ACTIVE session counts: a pending one (unfinished Clerk task) keeps AuthView on screen.
   if (session?.status !== 'active') return { state: 'signed_out', retry };
   if (query.isPending) return { state: 'loading', retry };
+
   if (query.isError) {
     const code = (query.error as { details?: string } | null)?.details;
     return { state: code === 'ROLE_CONFLICT' ? 'role_conflict' : 'error', retry };
